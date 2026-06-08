@@ -1,4 +1,5 @@
-package com.example;
+package com.example.model;
+
 
 
 import lombok.AllArgsConstructor;
@@ -7,34 +8,35 @@ import lombok.NoArgsConstructor;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+
 import cn.hutool.core.annotation.Alias;
 
 
 /**
- * 达尔交期数据属性，对应 Excel 采购未交明细列。
+ * 强茂交期数据属性，对应 Excel 采购未交明细列。
  */
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class DaerOrder  extends BaseOrder {
+public class NewDaer extends BaseOrder {
 
-    @Alias("採購購單號")
+    @Alias("Cust Po")
     private String orderNo;
 
-    @Alias("廠商簡稱")
-    private String unitName;
-
-    @Alias("品名規格")
+    @Alias("Part No")
     private String materialNo;
 
-    @Alias("未進數量")
+    @Alias("Order Qty")
     private BigDecimal unfinishedQuantity;
 
-    @Alias("預進日期")
+    @Alias("L Request D")
     private LocalDate expectedArrivalDate;
 
-    @Alias("更新达尔交期回复")
-    private LocalDate deliveryDateReply;
+    @Alias("RSD")
+    private LocalDate latestDeliveryDate;
+
+    @Alias("Remark")
+    private String remarks;
 
     @Alias("已進數量")
     private BigDecimal completedQuantity;
@@ -42,13 +44,10 @@ public class DaerOrder  extends BaseOrder {
     @Alias("數量")
     private BigDecimal orderQuantity;
 
-    @Alias("單價")
+    @Alias("Unit Price")
     private BigDecimal orderTaxIncludedUnitPrice;
 
-    @Alias("未進金額")
+    @Alias("Order Amt")
     private BigDecimal unfinishedAmount;
-
-    @Alias("分錄備註")
-    private String customer;
 
 }

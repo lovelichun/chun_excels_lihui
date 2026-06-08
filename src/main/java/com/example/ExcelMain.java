@@ -25,6 +25,14 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
+import com.example.model.BaseOrder;
+import com.example.model.DaerOrder;
+import com.example.model.NewDaer;
+import com.example.model.NewQiangMao;
+import com.example.model.OldDaer;
+import com.example.model.OldQiangMao;
+import com.example.model.QiangMaoOrder;
+
 import cn.hutool.poi.excel.ExcelReader;
 import cn.hutool.poi.excel.ExcelUtil;
 import cn.hutool.poi.excel.ExcelWriter;
@@ -67,31 +75,33 @@ public class ExcelMain {
 
             switch (tab) {
                 case "达尔":
-                    List<DaerOrder> oldDaerOrders = baseReader.readAll(DaerOrder.class);
-                    List<Daer> newDaers = fileReader.readAll(Daer.class);
+                    List<DaerOrder> daerOrders = baseReader.readAll(DaerOrder.class);
+                    List<OldDaer> oldDaers = baseReader.readAll(OldDaer.class);
+                    List<NewDaer> newDaers = fileReader.readAll(NewDaer.class);
                     newDaers.forEach(newDaer -> newDaer.setUnfinishedQuantity(newDaer.getUnfinishedQuantity().divide(BigDecimal.valueOf(1000), RoundingMode.HALF_UP)));
   
-                    List<LocalDate> deliveryDates = handleDeliveryDate(new ArrayList<>(oldDaerOrders), new ArrayList<>(newDaers));
-                    for (int i = 0; i < oldDaerOrders.size(); i++) {
-                        oldDaerOrders.get(i).setLatestDeliveryDate(deliveryDates.get(i));
+                    List<LocalDate> deliveryDates = handleDeliveryDate(new ArrayList<>(oldDaers), new ArrayList<>(newDaers));
+                    for (int i = 0; i < daerOrders.size(); i++) {
+                        daerOrders.get(i).setLatestDeliveryDate(deliveryDates.get(i));
                     }
-                    writer.write(oldDaerOrders, true);
+                    writer.write(daerOrders, true);
                     break;
                 case "强茂":
-                    List<QiangMaoOrder> oldQiangMaoOrders = baseReader.readAll(QiangMaoOrder.class);
-                    List<QiangMao> newQiangMaoDaers = fileReader.readAll(QiangMao.class);
-                    deliveryDates = handleDeliveryDate(new ArrayList<>(oldQiangMaoOrders), new ArrayList<>(newQiangMaoDaers));
-                    for (int i = 0; i < oldQiangMaoOrders.size(); i++) {
-                        oldQiangMaoOrders.get(i).setLatestDeliveryDate(deliveryDates.get(i));
+                    List<QiangMaoOrder> qiangMaoOrders = baseReader.readAll(QiangMaoOrder.class);
+                    List<OldQiangMao> oldQiangMaos = baseReader.readAll(OldQiangMao.class);
+                    List<NewQiangMao> newQiangMaos = fileReader.readAll(NewQiangMao.class);
+                    deliveryDates = handleDeliveryDate(new ArrayList<>(oldQiangMaos), new ArrayList<>(newQiangMaos));
+                    for (int i = 0; i < qiangMaoOrders.size(); i++) {
+                        qiangMaoOrders.get(i).setLatestDeliveryDate(deliveryDates.get(i));
                     }
-                    writer.write(oldQiangMaoOrders, true);
+                    writer.write(qiangMaoOrders, true);
                     break;
 
                 default:
                     break;
             }
 
-            System.out.println("===========================================");
+            System.out.println("=====================--======================");
             // 4. 关闭流
             baseReader.close();
             fileReader.close();

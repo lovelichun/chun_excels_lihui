@@ -1,4 +1,4 @@
-package com.example;
+package com.example.model;
 
 
 
@@ -18,25 +18,15 @@ import cn.hutool.core.annotation.Alias;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class QiangMao extends BaseOrder {
+public class OldQiangMao extends BaseOrder {
 
- 
-    @Alias("客户订单号")
-    private String orderNo;
 
-    @Alias("强茂料号")
+    @Alias("物料号")
     private String materialNo;
 
-    @Alias("数量")
-    private BigDecimal unfinishedQuantity;
-
-    @Alias("订单日期")
+    @Alias("預進日期")
     private LocalDate expectedArrivalDate;
 
-    @Alias("未税单价")
-    private BigDecimal orderTaxIncludedUnitPrice;
-
-    @Alias("含税金额")
-    private BigDecimal unfinishedAmount;
-
+    @Alias("交期回复更新")
+    protected LocalDate latestDeliveryDate;
 }
